@@ -50,3 +50,6 @@ config/herdr/plugins/
 
 # skills synced down from claude.ai; machine-written, not authored here
 config/claude/skills/synced/
+
+# The skills sync moves replaced skills here; machine-written, not authored here.
+config/claude/skills/.trash/
