@@ -167,6 +167,9 @@ from its name — stable across runs, different from every other project:
 #!/bin/sh
 # scripts/port — a stable, collision-resistant dev port for this project
 set -eu
+# Where `portal` exists, it holds one reserved port for each project and
+# publishes the server under the project's name.
+if command -v portal >/dev/null 2>&1; then exec portal port; fi
 name=$(basename "$(cd "$(dirname "$0")/.." && pwd)")
 hash=$(printf '%s' "$name" | cksum | cut -d' ' -f1)
 port=$((3000 + hash % 5000))
@@ -184,6 +187,10 @@ printf '%s' "$port"
 
 The same project gets the same port every time, and two projects effectively never
 collide. Print the URL when the server starts.
+
+On a machine with `portal`, the port comes from its registry and the server also answers
+at the address that `portal url` prints. Add that host to `allowedDevOrigins` in
+`next.config.ts`, or Next refuses the hot-reload connection from it.
 
 ## 6. Quality gates
 
