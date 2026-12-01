@@ -189,8 +189,8 @@ The same project gets the same port every time, and two projects effectively nev
 collide. Print the URL when the server starts.
 
 On a machine with `portal`, the port comes from its registry and the server also answers
-at the address that `portal url` prints. Add that host to `allowedDevOrigins` in
-`next.config.ts`, or Next refuses the hot-reload connection from it.
+at the address that `portal url` prints. Hot reload works at that address with no
+`allowedDevOrigins` entry.
 
 ## 6. Quality gates
 
