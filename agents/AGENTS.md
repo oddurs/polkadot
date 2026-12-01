@@ -15,6 +15,9 @@ before it is committed or posted.
 - Verify before claiming. Run the check; show what it printed. "Should work" is not a result.
 - Look at a page you built. Where the `webshot` command exists, run `webshot <url>` and read
   the picture it names; `-m` gives a phone-sized one. Say so when you could not look.
+- Start a local server through `portal` where that command exists: `portal run -- <command>`,
+  with `{port}` in the arguments for a program that does not read `PORT`. Never choose a port
+  yourself. Report and test the address that `portal` prints, not `localhost`.
 - Say what you skipped and why. Never report a step you didn't watch pass.
 - Disagree once, with the reason. Then do what I asked — repeating the ask is the decision.
 - Write short sentences and concrete nouns. Cut any sentence that restates the one before it.
